@@ -29,6 +29,12 @@ README.md and all text in the app are for music producers who do not code: plain
 - `build_win.ps1` makes `dist/*.zip` (x64 app, unsigned).
 - `build_mac.sh` makes `dist/Plugin Migrator.app` (ad-hoc signed, not notarised, arm64 app on Apple silicon).
 
+## Website
+
+- `docs/` is served by GitHub Pages: `index.html`, `style.css`, `app.js`, `parse.js` (reads the set, in a worker). No build step.
+- Keep copy minimal. Everything is self-hosted and the page's CSP blocks outside requests: sets must never leave the browser.
+- A new release or tested plug-in must be updated in README.md, `index.html` and `TESTED`/`NEWER` in `app.js`.
+
 ## Open
 
 - Confirmed in Live on macOS: Diva, Massive X to Massive XL, and six real projects (December 2026). Migrated sets have

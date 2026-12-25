@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!-- System: Archivo only, wide black for display. Type 112/56/32/20/16. Mint page, white panels, ink lines (4px),
+     hard shadows (8px). Coral = old VST2, blue = action. Spacing in steps of 8. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Plugin Migrator: swap VST2 for VST3 in Ableton Live sets</title>
+<meta name="description" content="Check which VST2 plug-ins an old Ableton Live set uses, then swap them for VST3. Free.">
+<meta property="og:title" content="Plugin Migrator">
+<meta property="og:description" content="Swap missing VST2 plug-ins for VST3 in Ableton Live sets. Free.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thinkinsound.github.io/plugin-migrator/">
+<meta property="og:image" content="https://thinkinsound.github.io/plugin-migrator/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3ddc97">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 0h16v16H0z'/%3E%3Cpath fill='%23ff5a36' d='M2 2h8v5H2z'/%3E%3Cpath fill='%233ddc97' d='M6 9h8v5H6z'/%3E%3C/svg%3E">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <span class="name">Plugin Migrator</span>
+  <a href="https://github.com/ThinkInSound/plugin-migrator">GitHub</a>
+</header>
+<main>
+  <section class="hero">
+    <h1><s>VST2</s> <span>VST3</span></h1>
+    <p class="lead">Swap missing plug-ins in old Ableton sets. Keep your patches and automation where the plug-in allows it.</p>
+  </section>
+
+  <section class="checker" aria-label="Check your set">
+    <input id="file" type="file" accept=".als">
+    <label id="drop" for="file">
+      <strong id="drop-title" aria-live="polite">Drop your .als here</strong>
+      <span>or choose a file</span>
+    </label>
+    <p class="under"><span>Your set never leaves your computer.</span> <button id="sample" type="button">Try an example</button></p>
+    <div id="result" tabindex="-1" aria-label="Result" role="region" hidden></div>
+  </section>
+
+  <section class="get">
+    <div class="steps">
+      <h2>Convert it</h2>
+      <ol>
+        <li>Install the VST3s</li>
+        <li>Open your set in the app</li>
+        <li>Press Migrate</li>
+      </ol>
+      <p>You get a new copy. Your original stays the same.</p>
+      <a class="button" href="https://github.com/ThinkInSound/plugin-migrator/releases/download/v0.1.0-beta/Plugin-Migrator-0.1.0-beta-windows-x64.zip">Download for Windows</a>
+      <p class="small">Free beta, 13 MB. Mac coming soon.<br>Windows warning? Click More info, then Run anyway.</p>
+    </div>
+    <img src="screenshot.png" width="980" height="531" alt="The app after converting a set: four Vital patches loaded, one plug-in not migrated because its VST3 is not installed">
+  </section>
+
+  <section class="tested">
+    <h2>Tested</h2>
+    <ul>
+      <li>Diva</li>
+      <li>Vital</li>
+      <li>Massive X to Massive XL</li>
+    </ul>
+    <a href="https://github.com/ThinkInSound/plugin-migrator/issues/new?template=plugin-report.yml">Tried another? Tell me</a>
+  </section>
+</main>
+<footer>
+  <p>Unofficial. Not affiliated with Ableton, Steinberg or any plug-in maker.</p>
+  <p><a href="https://github.com/ThinkInSound/plugin-migrator/blob/main/LICENSE">Free software, AGPL v3</a></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -4,6 +4,8 @@
 swaps them for the VST3 versions you have installed, bringing your patches and automation across where the plug-in
 allows it.
 
+### [Check your set in the browser](https://thinkinsound.github.io/plugin-migrator/)
+
 ### [⬇ Download for Windows](https://github.com/ThinkInSound/plugin-migrator/releases/download/v0.1.0-beta/Plugin-Migrator-0.1.0-beta-windows-x64.zip)
 
 Free beta, no coding or Python needed. A Mac app is coming soon.
