@@ -1,0 +1,8 @@
+probe/target/
+__pycache__/
+/build/
+/dist/
+.DS_Store
+.subroutine
+.claude/settings.local.json
+* (VST3)*.als

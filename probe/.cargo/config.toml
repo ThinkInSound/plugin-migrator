@@ -1,0 +1,9 @@
+# `cargo win` or `cargo mac`. The helper must match the plug-in's architecture, not the computer's:
+# x64 only on Windows (also on ARM64 PCs), both on macOS, where the app picks one per plug-in.
+[alias]
+win = "build --release --target x86_64-pc-windows-msvc"
+mac = "build --release --target aarch64-apple-darwin --target x86_64-apple-darwin"
+
+[target.x86_64-pc-windows-msvc]
+# /PDBALTPATH keeps the builder's folder names out of the .exe.
+rustflags = ["-C", "target-feature=+crt-static", "-C", "link-arg=/PDBALTPATH:%_PDB%"]
