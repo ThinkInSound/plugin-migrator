@@ -6,23 +6,22 @@ allows it.
 
 ### [⬇ Download for Windows](https://github.com/ThinkInSound/plugin-migrator/releases/download/v0.1.0-beta/Plugin-Migrator-0.1.0-beta-windows-x64.zip)
 
-Free beta, no coding or Python needed. A Mac app is on the way.
+Free beta, no coding or Python needed. A Mac app is coming soon.
 
 ![Plugin Migrator after converting a set: four plug-ins replaced with their patches, one not replaced because its VST3 is not installed](docs/screenshot.png)
 
 ## Your original project is safe
 
-Plugin Migrator never changes your set. It saves a new copy next to it: `My Song.als` stays as it is, and you get
+Plugin Migrator doesn't change your original set. It saves a new copy next to it; `My Song.als` stays as it is, and you get
 `My Song (VST3).als`.
 
 ## How to use it
 
-1. **Install the VST3 versions** of the plug-ins your project uses, from the plug-in makers.
-2. **Download and unzip** Plugin Migrator: right-click the zip and choose *Extract All*. Then open **Plugin Migrator**
-   in the new folder.
+1. **Install the VST3 versions** of the plug-ins your project uses.
+2. **Download and unzip** Plugin Migrator.
 3. Click **Open Live Set…** and choose your project's `.als` file.
 4. Click **Migrate**.
-5. Open the new **(VST3)** set in Live and have a listen.
+5. Open the new **(VST3)** set in Live.
 
 **Windows may show a blue "Windows protected your PC" box** the first time. That is because this free app is not signed
 with a paid certificate. If you downloaded it from this page, click *More info*, then *Run anyway*.
@@ -45,10 +44,10 @@ Click any row for more detail. If the app misses a plug-in you do have, click it
 |---|---|
 | Diva | Works, checked in Live on a Mac |
 | Massive X to Massive XL | Works, checked in Live on a Mac |
-| Vital | Patches carry over on Windows, not yet checked in Live |
+| Vital | Patches carry over on Windows, not yet checked on Mac |
 
-Others may well work, but have not been checked. Six real projects have been converted so far, on a Mac. The Windows app is
-newer: its converted sets have not been opened in Live yet, so your feedback helps a lot.
+Any VST should work, but others have not been checked. Six real projects have been converted so far, on a Mac. The Windows app is
+newer, so your feedback helps a lot.
 
 **[Tell me how your plug-in did](https://github.com/ThinkInSound/plugin-migrator/issues/new?template=plugin-report.yml)**
 (you need a free GitHub account).
