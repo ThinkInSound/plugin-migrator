@@ -220,24 +220,24 @@ class Inventory:
         if isinstance(dev, Vst3Device):  # a name proves nothing here: only a declared successor reads the old state
             self._ask_similar(dev)
             if hits := [p for p in self.vst3 if dev.cid in p.replaces]:
-                return hits[0], 'it declares that it replaces this VST3', True
-            return None, 'no installed VST3 declares that it replaces this one', False
+                return hits[0], 'the plug-in says it replaces this one', True
+            return None, 'not installed, and no newer version found', False
         # Certain: the plug-in itself says so, by class ID or by declaration.
         prefix = '565354' + f'{dev.uid:08X}'  # 'VST' + VST2 ID (+ start of the name)
         if hits := [p for p in self.vst3 if p.cid.startswith(prefix)]:
-            return hits[0], "its VST3 ID is derived from this plug-in's VST2 ID", True
+            return hits[0], 'exact match', True
         self._ask_similar(dev)
         if hits := [p for p in self.vst3 if any(o.startswith(prefix) for o in p.replaces)]:
-            return hits[0], 'it declares that it replaces this VST2', True
+            return hits[0], 'the plug-in says it replaces this one', True
         same_type = [p for p in self.vst3 if p.is_instrument in (None, dev.is_instrument)]
         if dev.uid and len(hits := [p for p in same_type if p.cid.endswith(f'{dev.uid:08X}')]) == 1:
-            return hits[0], 'both formats carry the same plug-in code', True
+            return hits[0], 'exact match', True
         hits = [p for p in same_type if norm(p.name) == norm(dev.name)]
         if len({p.cid for p in hits}) == 1:
-            return hits[0], 'same name', False
+            return hits[0], 'matched by name', False
         if hits:
-            return None, 'several installed VST3s have this name', False
-        return None, 'no matching VST3 is installed', False
+            return None, 'several VST3s have this name, pick one below', False
+        return None, 'VST3 version not installed', False
 
     def _ask_similar(self, dev):
         """Load only similarly named plug-ins to read their compatibility declaration."""

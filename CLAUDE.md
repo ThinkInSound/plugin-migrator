@@ -1,6 +1,7 @@
 # Plugin Migrator
 
-Replaces missing VST2 plug-ins in Ableton Live Sets with installed VST3s. See README.md for how it works.
+Replaces missing VST2 plug-ins in Ableton Live Sets with installed VST3s. See docs/DEVELOPING.md for how it works.
+README.md and all text in the app are for music producers who do not code: plain words, no jargon.
 
 ## Rules learned the hard way
 

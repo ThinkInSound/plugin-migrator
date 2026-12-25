@@ -14,7 +14,7 @@ class App(tk.Tk):
         super().__init__()
         self.title('Plugin Migrator')
         self.geometry('980x560')
-        self.minsize(720, 400)
+        self.minsize(720, 500)
         self.m, self.q = None, queue.Queue()
         top = ttk.Frame(self, padding=10)
         top.pack(fill='x')
@@ -27,7 +27,7 @@ class App(tk.Tk):
         mid = ttk.Frame(self, padding=(10, 0))
         mid.pack(fill='both', expand=True)
         self.tree = ttk.Treeview(mid, columns=('track', 'old', 'new', 'state'), show='headings', selectmode='browse')
-        for c, t, w in (('track', 'Track', 180), ('old', 'Plug-in in the set', 200), ('new', 'VST3 replacement', 200),
+        for c, t, w in (('track', 'Track', 180), ('old', 'Old plug-in', 200), ('new', 'New plug-in (VST3)', 200),
                         ('state', 'Status', 330)):
             self.tree.heading(c, text=t)
             self.tree.column(c, width=w)
@@ -44,7 +44,7 @@ class App(tk.Tk):
         self.choice = ttk.Combobox(pick, state='disabled', width=50)
         self.choice.pack(side='left', padx=8)
         self.choice.bind('<<ComboboxSelected>>', self.override)
-        self.detail = tk.Text(self, height=6, wrap='word', state='disabled', relief='flat', padx=10, pady=6)
+        self.detail = tk.Text(self, height=6, wrap='word', state='disabled', relief='flat', font='TkDefaultFont', padx=10, pady=6)
         self.detail.pack(fill='x', padx=10)
         self.status = ttk.Label(self, padding=10, text='Your original set is never changed; a "(VST3)" copy is saved next to it.')
         self.status.pack(fill='x')
@@ -92,7 +92,8 @@ class App(tk.Tk):
         self.file_l['text'] = f'{m.path.name}   ({m.set.creator})'
         ready = sum(bool(i.plugin) for i in m.items)
         missing = sum(i.status != PRESENT for i in m.items)
-        self.status['text'] = f'{missing} missing plug-in device(s), {ready} with a VST3 replacement.' if missing \
+        self.status['text'] = f'{missing} missing plug-in(s) found, {ready} can be replaced. Press Migrate to make a new copy of the set.' if ready \
+            else f'{missing} missing plug-in(s) found. Install their VST3 versions, then open the set again.' if missing \
             else 'No missing plug-ins in this set.'
         self.refresh()
 
@@ -100,7 +101,7 @@ class App(tk.Tk):
         sel = self.tree.selection()
         self.tree.delete(*self.tree.get_children())
         for n, i in enumerate(self.m.items):
-            state = i.status or (f'ready: {i.reason}' if i.plugin else i.reason)
+            state = i.status or (f'Ready ({i.reason})' if i.plugin else i.reason)
             self.tree.insert('', 'end', iid=str(n), tags=(i.status,),
                              values=(i.dev.track, i.dev.name, i.plugin.name if i.plugin else '—', state))
         if sel and self.tree.exists(sel[0]):
@@ -140,12 +141,12 @@ class App(tk.Tk):
         self.idle()
 
     def go(self):
-        self.status['text'] = 'Loading the patches into the VST3s…'
+        self.status['text'] = 'Moving your patches to the VST3s. This can take a minute…'
         self.background(lambda: self.m.run(lambda i: self.say(f'{i.dev.track}: {i.dev.name}: {i.status}')), self.finished)
 
     def finished(self, out):
         self.refresh()
-        self.status['text'] = f'Saved {out}' if out else 'Nothing was migrated; no file written.'
+        self.status['text'] = f'Done. Saved as "{out.name}" next to your original set.' if out else 'Nothing was replaced, so no new set was saved.'
 
 
 def main(path=None):

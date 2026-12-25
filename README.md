@@ -1,73 +1,69 @@
-# Plugin Migrator for Ableton Live sets (unofficial, beta)
+# Plugin Migrator
 
-Replaces missing VST2 plug-ins in an Ableton Live Set with their installed VST3 versions, keeping
-patches, automation and track layout where the VST3 allows it. Runs on Windows and macOS.
+**Open old Ableton projects without losing your sounds.** Plugin Migrator finds the missing VST2 plug-ins in a Live set and
+swaps them for the VST3 versions you have installed, bringing your patches and automation across where the plug-in
+allows it.
 
-**Your original set is never changed.** The result is saved as `<name> (VST3).als` next to it. Not every patch can be
-carried over: check the status of each plug-in, and listen to the new set before you rely on it.
+### [⬇ Download for Windows](https://github.com/ThinkInSound/plugin-migrator/releases/download/v0.1.0-beta/Plugin-Migrator-0.1.0-beta-windows-x64.zip)
 
-## Use
+Free beta, no coding or Python needed. A Mac app is on the way.
 
-1. Install the VST3 versions of your plug-ins first.
-2. Start the app:
-   - **Windows:** unzip the download and open `Plugin Migrator.exe`. It is not signed, so Windows may warn you:
-     choose *More info*, then *Run anyway*.
-   - **macOS:** build `Plugin Migrator.app` with `./build_mac.sh`; it appears in `dist/`.
-3. Open a set (on Windows you can also drop it on the app) and press **Migrate**. If a VST3 is not offered, select the
-   device and pick it from the list.
+![Plugin Migrator after converting a set: four plug-ins replaced with their patches, one not replaced because its VST3 is not installed](docs/screenshot.png)
 
-From the source, with Python 3.10+ and the helper built (see below):
+## Your original project is safe
 
-    python -m pluginmigrator "song.als"            # report only
-    python -m pluginmigrator "song.als" --migrate
+Plugin Migrator never changes your set. It saves a new copy next to it: `My Song.als` stays as it is, and you get
+`My Song (VST3).als`.
 
-Missing VST3s are replaced too when an installed VST3 declares itself the successor, for example Massive X by
-Massive XL.
+## How to use it
 
-## Tested so far
+1. **Install the VST3 versions** of the plug-ins your project uses, from the plug-in makers.
+2. **Download and unzip** Plugin Migrator: right-click the zip and choose *Extract All*. Then open **Plugin Migrator**
+   in the new folder.
+3. Click **Open Live Set…** and choose your project's `.als` file.
+4. Click **Migrate**.
+5. Open the new **(VST3)** set in Live and have a listen.
 
-| Plug-in | Result |
-|---|---|
-| Diva (VST2 to VST3) | Works, opened in Live on macOS |
-| Massive X to Massive XL | Works, opened in Live on macOS |
-| Vital (VST2 to VST3) | Patch carried over in automated tests on Windows; not yet checked in Live |
-
-Six real projects have been converted on macOS. Migrated sets have not yet been opened in Live on Windows. Reports about
-other plug-ins are welcome: please open an issue with the plug-in's name and version, and the status shown.
+**Windows may show a blue "Windows protected your PC" box** the first time. That is because this free app is not signed
+with a paid certificate. If you downloaded it from this page, click *More info*, then *Run anyway*.
 
 ## What the results mean
 
-| Status | Meaning |
+| It says | What to do |
 |---|---|
-| patch loaded | The VST3 took the old patch and its sound settings changed accordingly |
-| patch copied, not confirmed | Nothing visibly changed: default sound, or the VST3 is older than the patch. Patch data is kept |
-| plug-in swapped, patch lost | The VST3 rejected the patch; it starts from its default |
-| not migrated | No VST3 found, or it would not load. The device is left as it was |
+| **Patch loaded** | The new plug-in took your old sound. Give it a quick listen. |
+| **Check this one by ear** | The patch was copied, but the app could not confirm that it loaded. If it sounds wrong, update the plug-in and open the new set again. |
+| **Replaced, but the patch was lost** | The new plug-in is in place with its default sound. Your automation is kept where the knobs could be matched. |
+| **Not migrated** | The VST3 is not installed or would not load. Install it and try again. |
 
-## How it works
+Click any row for more detail. If the app misses a plug-in you do have, click its row and pick it under
+**Replace selected with**.
 
-1. `als.py` unzips the set and finds VST2 devices whose plug-in is neither in Live's plug-in database nor on disk,
-   and VST3 devices whose class ID is not installed.
-2. `plugins.py` picks the successor: VST3 ID derived from the VST2 ID, then the plug-in's own compatibility
-   declaration, then a shared plug-in code, then the same name. For a missing VST3 only the declaration counts.
-3. `probe/` (Rust) loads the VST3 in a separate hidden process, feeds it the old patch and returns the
-   state the plug-in itself saves, plus its parameter list.
-4. `migrate.py` maps automated parameters to the VST3's IDs by name and writes the new set.
+## Which plug-ins work?
 
-Build the helper with `cd probe`, then `cargo win` or `cargo mac`. Run the tests with `python -m unittest discover tests`.
-Build the app with `build_win.ps1` or `build_mac.sh` (both need Rust and uv).
+| Plug-in | Status |
+|---|---|
+| Diva | Works, checked in Live on a Mac |
+| Massive X to Massive XL | Works, checked in Live on a Mac |
+| Vital | Patches carry over on Windows, not yet checked in Live |
 
-## Limits
+Others may well work, but have not been checked. Six real projects have been converted so far, on a Mac. The Windows app is
+newer: its converted sets have not been opened in Live yet, so your feedback helps a lot.
 
-- Live's API (LOM) cannot swap plug-ins or set their state, so this edits the file, not an open set.
-- On Apple silicon, Intel-only VST3s are migrated through Rosetta, but Live shows them only when it runs under
-  Rosetta too. The result says so.
-- Not covered: Audio Units, 32-bit VST3s, and `.adg`/`.adv` presets.
+**[Tell me how your plug-in did](https://github.com/ThinkInSound/plugin-migrator/issues/new?template=plugin-report.yml)**
+(you need a free GitHub account).
 
-## Licence
+## Good to know
 
-Copyright (C) 2026 ThinkInSound. Free software under the GNU Affero General Public License, version 3 only; see
-[LICENSE](LICENSE). It comes with no warranty.
+- Listen through the new set before you rely on it. Some plug-ins cannot read their old patches.
+- If you still have the old plug-in on another computer, save your most important patches as presets there first.
+- It does not convert Audio Units, 32-bit plug-ins, or saved racks and presets (`.adg`, `.adv`).
+- Nothing is uploaded. The app works entirely on your computer.
 
-Not affiliated with or endorsed by Ableton, Steinberg or any plug-in maker. Ableton and Live are trademarks of Ableton AG;
-VST is a trademark of Steinberg Media Technologies GmbH. Other names belong to their owners.
+---
+
+Free software under the [GNU AGPL v3](LICENSE), without any warranty. Copyright (C) 2026 ThinkInSound. For developers:
+[how it works and how to build it](docs/DEVELOPING.md).
+
+Unofficial: not affiliated with or endorsed by Ableton, Steinberg or any plug-in maker. Ableton and Live are trademarks of
+Ableton AG. VST is a trademark of Steinberg Media Technologies GmbH. Other names belong to their owners.

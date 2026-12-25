@@ -1,0 +1,43 @@
+name: Tell me how a plug-in did
+description: It worked, it did not, or it sounds different
+title: "Plug-in: "
+body:
+  - type: input
+    id: plugin
+    attributes:
+      label: Which plug-in, and which version?
+      placeholder: Serum 1.36
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: What did the app say?
+      options:
+        - Patch loaded
+        - Check this one by ear
+        - Replaced, but the patch was lost
+        - Not migrated
+        - Something else, or the app stopped working
+    validations:
+      required: true
+  - type: dropdown
+    id: sound
+    attributes:
+      label: How did it sound in Live?
+      options:
+        - The same as before
+        - Different
+        - I could not check
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Windows or Mac, and which version of Live?
+      placeholder: Windows 11, Live 12.1
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else?
+      description: This page is public. Please do not attach an unreleased project.

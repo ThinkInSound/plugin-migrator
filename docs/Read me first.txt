@@ -1,0 +1,17 @@
+PLUGIN MIGRATOR (beta)
+
+Swaps missing VST2 plug-ins in an Ableton Live set for the VST3 versions you have installed.
+Your original set is never changed.
+
+1. Install the VST3 versions of your plug-ins.
+2. Open "Plugin Migrator" in this folder. Keep the "_internal" folder next to it.
+   If Windows shows "Windows protected your PC", click More info, then Run anyway.
+3. Click "Open Live Set..." and choose your .als file.
+4. Click "Migrate".
+5. Open the new "(VST3)" set in Live and have a listen.
+
+Help, and which plug-ins work:
+https://github.com/ThinkInSound/plugin-migrator
+
+Free software under the GNU AGPL v3 (see LICENSE), without any warranty.
+Not affiliated with Ableton, Steinberg or any plug-in maker.

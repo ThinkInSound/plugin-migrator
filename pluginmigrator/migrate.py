@@ -11,11 +11,11 @@ FBCH, FPCH = 0x46424368, 0x46504368
 VSTW = b'VstW' + struct.pack('>III', 8, 1, 0)
 
 # Outcomes, best first
-VERIFIED = 'patch loaded'
-UNCONFIRMED = 'patch copied, not confirmed'
-DEFAULTS = 'plug-in swapped, patch lost'
-SKIPPED = 'not migrated'
-PRESENT = 'VST2 is installed'
+VERIFIED = 'Patch loaded'
+UNCONFIRMED = 'Check this one by ear'
+DEFAULTS = 'Replaced, but the patch was lost'
+SKIPPED = 'Not migrated'
+PRESENT = 'Still installed, left alone'
 
 
 def fxb(dev):
@@ -106,11 +106,11 @@ class Migration:
                              **({'controller': dev.controller} if dev.controller else {}))
         dump = parameter_dump(dev)
         if dump is not None:
-            item.notes.append('Live saved only a parameter list for this plug-in. Re-enter: ' + ', '.join(
+            item.notes.append('This plug-in did not save a full patch in the set. Set these knobs again by hand: ' + ', '.join(
                 f'{next((p.name for p in dev.params if p.id == i), f"#{i}")} = {v:.4g}' for i, v in enumerate(dump)))
             return default
         if not dev.buffer:
-            item.notes.append('The set holds no saved state for this plug-in.')
+            item.notes.append('The set contains no saved patch for this plug-in.')
             return default
         stream = fxb(dev)
         derived = plugin.cid.startswith('565354')
@@ -140,7 +140,7 @@ class Migration:
                               'plug-in is older than the version that saved the patch: update it, then open the new '
                               'set. The original patch data is kept in it.')
             return accepted
-        item.notes.append('The plug-in rejected the old patch in every known format.')
+        item.notes.append('The VST3 could not read the old patch, so it starts with its default sound.')
         return default
 
     def output_path(self):
@@ -177,8 +177,8 @@ class Migration:
                 ids = {p.id: p.id if p.id in known else ids[p.id] for p in item.dev.params}
             for p in item.dev.params:
                 if ids[p.id] is None:
-                    item.notes.append(f'Parameter "{p.name}" has no clear VST3 equivalent' +
-                                      ('; its automation needs re-assigning.' if p.automated else '.'))
+                    item.notes.append(f'The knob "{p.name}" could not be matched in the VST3' +
+                                      ('; assign its automation again in Live.' if p.automated else '.'))
             plugin = item.plugin
             if plugin.is_instrument is None:  # the plug-in did not say; it takes the place of the VST2
                 plugin = replace(plugin, is_instrument=item.dev.is_instrument)

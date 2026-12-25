@@ -14,7 +14,7 @@ uv run --no-project --python 3.13-x86_64 --managed-python --with pyinstaller pyi
     --name 'Plugin Migrator' --specpath build --workpath build/work --distpath dist `
     --add-binary "$PSScriptRoot\probe\target\x86_64-pc-windows-msvc\release\vst3probe.exe;." 'Plugin Migrator.pyw'
 Assert-Ok 'pyinstaller'
-Copy-Item LICENSE, README.md 'dist\Plugin Migrator'
+Copy-Item LICENSE, 'docs\Read me first.txt' 'dist\Plugin Migrator'
 # Not Compress-Archive: it writes backslashes into the zip, which some unzip tools mishandle.
 & "$env:SystemRoot\System32\tar.exe" -a -c -f "dist\Plugin-Migrator-$Version-windows-x64.zip" -C dist 'Plugin Migrator'
 Assert-Ok 'zip'
