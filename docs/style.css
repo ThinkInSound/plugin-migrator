@@ -53,7 +53,7 @@ h1 span { background: var(--white); border: var(--line); box-shadow: 8px 8px 0 v
 .steps ol { counter-reset: n; margin: 24px 0; border-top: var(--line); }
 .steps li { counter-increment: n; display: flex; gap: 16px; padding: 12px 0; border-bottom: var(--line); font-weight: 800; }
 .steps li::before { content: counter(n); font-weight: 900; font-stretch: 125%; color: var(--blue); }
-.button { display: inline-block; margin: 24px 0 24px; padding: 20px 24px; font-size: clamp(20px, 2.2vw, 26px); color: var(--white); background: var(--blue); border: var(--line); box-shadow: 8px 8px 0 var(--ink); text-decoration: none; transition: transform .1s, box-shadow .1s; }
+.button { display: inline-block; margin: 24px 24px 24px 0; padding: 20px 24px; font-size: clamp(20px, 2.2vw, 26px); color: var(--white); background: var(--blue); border: var(--line); box-shadow: 8px 8px 0 var(--ink); text-decoration: none; transition: transform .1s, box-shadow .1s; }
 .button:hover { transform: translate(4px, 4px); box-shadow: 4px 4px 0 var(--ink); }
 .button:active { transform: translate(8px, 8px); box-shadow: 0 0 0 var(--ink); }
 .small { font-size: 16px; }

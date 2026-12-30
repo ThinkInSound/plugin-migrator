@@ -27,7 +27,7 @@ README.md and all text in the app are for music producers who do not code: plain
 - Live on Apple silicon does not register Intel-only plug-ins (Vital 1.0.7), so they are absent from its database.
 - `VstPluginInfo/Path` may be a full path, a bare file name (`Diva.vst`) or absent. Only a full path is evidence.
 - `build_win.ps1` makes `dist/*.zip` (x64 app, unsigned).
-- `build_mac.sh` makes `dist/Plugin Migrator.app` (ad-hoc signed, not notarised, arm64 app on Apple silicon).
+- `build_mac.sh` makes `dist/Plugin Migrator.app` and `dist/*.zip` (ad-hoc signed, not notarised, arm64 app on Apple silicon).
 
 ## Website
 

@@ -8,7 +8,9 @@ allows it.
 
 ### [⬇ Download for Windows](https://github.com/ThinkInSound/plugin-migrator/releases/download/v0.1.0-beta/Plugin-Migrator-0.1.0-beta-windows-x64.zip)
 
-Free beta, no coding or Python needed. A Mac app is coming soon.
+### [⬇ Download for Mac](https://github.com/ThinkInSound/plugin-migrator/releases/download/v0.1.0-beta/Plugin-Migrator-0.1.0-beta-macos-arm64.zip)
+
+Free beta, no coding or Python needed. The Mac app needs Apple silicon (M1 or newer) and macOS 11 or later.
 
 ![Plugin Migrator after converting a set: four plug-ins replaced with their patches, one not replaced because its VST3 is not installed](docs/screenshot.png)
 
@@ -27,6 +29,9 @@ Plugin Migrator doesn't change your original set. It saves a new copy next to it
 
 **Windows may show a blue "Windows protected your PC" box** the first time. That is because this free app is not signed
 with a paid certificate. If you downloaded it from this page, click *More info*, then *Run anyway*.
+
+**Your Mac will say it cannot check the app** the first time, for the same reason. If you downloaded it from this page, close the
+message, go to *System Settings > Privacy & Security*, scroll down and click *Open Anyway*.
 
 ## What the results mean
 
