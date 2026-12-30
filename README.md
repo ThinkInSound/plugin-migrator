@@ -8,9 +8,12 @@ allows it.
 
 ### [⬇ Download for Windows](https://github.com/ThinkInSound/plugin-migrator/releases/download/v0.1.0-beta/Plugin-Migrator-0.1.0-beta-windows-x64.zip)
 
-### [⬇ Download for Mac](https://github.com/ThinkInSound/plugin-migrator/releases/download/v0.1.0-beta/Plugin-Migrator-0.1.0-beta-macos-arm64.zip)
+### [⬇ Download for Mac, Apple silicon (M1 or newer)](https://github.com/ThinkInSound/plugin-migrator/releases/download/v0.1.0-beta/Plugin-Migrator-0.1.0-beta-macos-arm64.zip)
 
-Free beta, no coding or Python needed. The Mac app needs Apple silicon (M1 or newer) and macOS 11 or later.
+### [⬇ Download for Mac, Intel](https://github.com/ThinkInSound/plugin-migrator/releases/download/v0.1.0-beta/Plugin-Migrator-0.1.0-beta-macos-intel.zip)
+
+Free beta, no coding or Python needed. Not sure which Mac you have? Look under *Apple menu > About This Mac*.
+Apple silicon needs macOS 11 or later, Intel needs macOS 10.15 or later. The Intel app has not been tried on a real Intel Mac yet.
 
 ![Plugin Migrator after converting a set: four plug-ins replaced with their patches, one not replaced because its VST3 is not installed](docs/screenshot.png)
 
@@ -31,7 +34,7 @@ Plugin Migrator doesn't change your original set. It saves a new copy next to it
 with a paid certificate. If you downloaded it from this page, click *More info*, then *Run anyway*.
 
 **Your Mac will say it cannot check the app** the first time, for the same reason. If you downloaded it from this page, close the
-message, go to *System Settings > Privacy & Security*, scroll down and click *Open Anyway*.
+message, go to *System Settings* (*System Preferences* on older Macs) *> Privacy & Security*, scroll down and click *Open Anyway*.
 
 ## What the results mean
 

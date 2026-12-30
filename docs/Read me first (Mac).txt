@@ -3,12 +3,13 @@ PLUGIN MIGRATOR (beta)
 Swaps missing VST2 plug-ins in an Ableton Live set for the VST3 versions you have installed.
 Your original set is never changed.
 
-For Macs with Apple silicon (M1 or newer), macOS 11 or later.
+There are two downloads: Apple silicon (M1 or newer, macOS 11 or later) and Intel (macOS 10.15 or later).
+Not sure which Mac you have? Apple menu > About This Mac.
 
 1. Install the VST3 versions of your plug-ins.
 2. Drag "Plugin Migrator" to your Applications folder and open it.
    The first time, your Mac will say it cannot check the app. Close that message, go to
-   System Settings > Privacy & Security, scroll down and click Open Anyway.
+   System Settings (System Preferences on older Macs) > Privacy & Security, scroll down and click Open Anyway.
 3. Click "Open Live Set..." and choose your .als file.
 4. Click "Migrate".
 5. Open the new "(VST3)" set in Live and have a listen.
